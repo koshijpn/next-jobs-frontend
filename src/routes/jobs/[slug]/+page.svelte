@@ -1,5 +1,5 @@
 <script>
-    import SvelteMarkdown from 'svelte-markdown';
+    import { Markdown } from 'svelte-exmarkdown';
     import humanize from 'humanize-plus';
     export let data;
 	import { getUserId,isLoggedInStore } from "../../../utils/auth";
@@ -20,10 +20,10 @@
         <div class="flex flex-row w-full mt-8" style="overflow-wrap: anywhere;"az>
             <div class="basis-2/3 prose max-w-none w-full ml-5" >
                 <h2 class="text-xl font-thin">Description</h2>
-                <SvelteMarkdown source={data.job.description} />
+                <Markdown md={data.job.description} />
                 <div class="mt-6 ml-5" />
                 <h2 class="text-xl font-thin">Requirements</h2>
-                <SvelteMarkdown source={data.job.requirements} />
+                <Markdown md={data.job.requirements} />
                 <div class="mt-6" />
                 <h2 class="text-xl font-thin">How to Apply?</h2>
                 <p class="m">{data.job.applicationInstructions}</p>
