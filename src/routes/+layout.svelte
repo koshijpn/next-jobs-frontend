@@ -11,7 +11,7 @@
 
 	// isLoggedInStoreが変更されたときにユーザー情報を更新
 	$: if ($isLoggedInStore) {
-		updateUserInfo(user.username);
+		updateUserInfo();
 	}
 
 	// ユーザー情報をロードする関数
@@ -133,8 +133,7 @@ background-color:#000;
 
 	{#if $isLoggedInStore}
 		<p
-			style="margin-left:10px;
-  margin-right:10px;
+			style="margin-right:10px;
   top: 0;
   bottom: 0;
   margin-top: auto;

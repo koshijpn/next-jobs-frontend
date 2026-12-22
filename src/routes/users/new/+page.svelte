@@ -3,7 +3,6 @@
 	import { goto } from '$app/navigation';
 	import { authenticateUser } from './../../../utils/auth.js';
 	let formErrors = {};
-	let userExists = false; // ユーザーがすでに存在するかどうかを示すフラグ
 
 	function postSignUp() {
 		goto('/');
@@ -41,12 +40,9 @@
 			} else {
 				throw 'Sign up succeeded but authentication failed';
 			}
-		} else if (resp.status == 409) {
-			// ユーザーがすでに存在する場合の処理
-			userExists = true;
 		} else {
 			const res = await resp.json();
-			formErrors = res.data;
+			formErrors = res.data ?? {};
 		}
 	}
 </script>

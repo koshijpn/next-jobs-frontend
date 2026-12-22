@@ -1,10 +1,12 @@
 <script>
 	import { Markdown } from 'svelte-exmarkdown';
+	import { safeUrlPlugin } from '../../../utils/markdown';
 	import humanize from 'humanize-plus';
 	export let data;
 	import { getUserId, isLoggedInStore } from '../../../utils/auth';
 
 	const userId = getUserId();
+	const plugins = [safeUrlPlugin];
 </script>
 
 <main>
@@ -19,18 +21,18 @@
 		<div class="flex flex-row w-full mt-8" style="overflow-wrap: anywhere;" az>
 			<div class="basis-2/3 prose max-w-none w-full ml-5">
 				<h2 class="text-xl font-thin">Description</h2>
-				<Markdown md={data.job.description} />
-				<div class="mt-6 ml-5" />
+				<Markdown md={data.job.description} {plugins} />
+				<div class="mt-6 ml-5"></div>
 				<h2 class="text-xl font-thin">Requirements</h2>
-				<Markdown md={data.job.requirements} />
-				<div class="mt-6" />
+				<Markdown md={data.job.requirements} {plugins} />
+				<div class="mt-6"></div>
 				<h2 class="text-xl font-thin">How to Apply?</h2>
 				<p class="m">{data.job.applicationInstructions}</p>
 			</div>
 			<div class="basis-1/3 ml-4">
 				<h2 class="text-xl font-thin" style="margin-bottom: 1em;">Location</h2>
 				<p>{data.job.location}</p>
-				<div class="mt-6" />
+				<div class="mt-6"></div>
 				<h2 class="text-xl font-thin" style="margin-bottom: 1em;">Salary Range</h2>
 				<p>
 					USD {humanize.formatNumber(data.job.minAnnualCompensation)} - USD {humanize.formatNumber(

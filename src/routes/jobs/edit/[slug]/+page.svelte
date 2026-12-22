@@ -2,16 +2,11 @@
 	export let data;
 	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
 	import { goto } from '$app/navigation';
-	import { onMount } from 'svelte';
 	import { getUserId, getTokenFromLocalStorage } from '../../../../utils/auth';
 
 	let isLoading = false;
-	let formErrors = {};
 
 	const userId = getUserId();
-
-	console.log(userId);
-	console.log(data.job.user);
 
 	function afterUpdateJobs() {
 		goto('/');
@@ -49,8 +44,7 @@
 		if (resp.status === 200) {
 			afterUpdateJobs();
 		} else {
-			const res = await resp.json;
-			formErrors = res.data;
+			console.error('Error:', resp.statusText);
 		}
 		isLoading = false;
 	}
@@ -159,8 +153,7 @@
 					name="description"
 					class="textarea textarea-bordered w-full h-56"
 					value={data.job.description}
-					required
-				/>
+					required></textarea>
 			</div>
 			<div class="form-control w=full px-36 mt-5">
 				<label class="label" for="requirements">

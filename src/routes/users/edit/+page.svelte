@@ -11,7 +11,6 @@
 
 	let user = {};
 	let isLoading = false;
-	let formErrors = {};
 	const userId = getUserId();
 
 	// トップレベルでリアクティブ宣言を行う
@@ -79,7 +78,6 @@
 				}
 			);
 
-			const res = await resp.json();
 			if (resp.status === 200) {
 				// Update user info and wait for it to complete
 				await updateUserInfo();
@@ -87,11 +85,10 @@
 				// Ensure that user info is updated before proceeding
 				afterUpdateUsername();
 			} else {
-				formErrors = res.data;
+				console.error('Error:', resp.statusText);
 			}
 		} catch (error) {
 			console.error('An error occurred:', error);
-			formErrors = { message: 'An error occurred while processing the request.' };
 		} finally {
 			isLoading = false;
 		}

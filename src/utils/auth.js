@@ -108,6 +108,7 @@ export async function authenticateUser(email, password) {
 export async function showuser() {
 	let userid = getUserId();
 	let user = {};
+	if (!userid) return user;
 
 	const resp = await fetch(PUBLIC_BACKEND_BASE_URL + '/api/collections/users/records/' + userid, {
 		method: 'GET',

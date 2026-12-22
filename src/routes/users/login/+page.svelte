@@ -17,9 +17,8 @@
 		if (res.success) {
 			goto('/');
 		} else {
-			console.log(res.res.message);
 			let errorBox = document.getElementById('errorBox');
-			errorBox.innerHTML = res.res.message;
+			errorBox.textContent = res.res.message;
 		}
 	}
 </script>

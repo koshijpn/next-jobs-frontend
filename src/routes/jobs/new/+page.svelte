@@ -4,7 +4,6 @@
 	import { getUserId, getTokenFromLocalStorage } from '../../../utils/auth';
 
 	let isLoading = false;
-	let formErrors = {};
 
 	function afterUpdateJobs() {
 		goto('/');
@@ -39,8 +38,7 @@
 		if (resp.status === 200) {
 			afterUpdateJobs();
 		} else {
-			const res = await resp.json;
-			formErrors = res.data;
+			console.error('Error:', resp.statusText);
 		}
 		isLoading = false;
 	}
@@ -99,8 +97,7 @@
 						type="text"
 						name="description"
 						class="textarea textarea-bordered w-full h-56"
-						required
-					/>
+						required></textarea>
 				</div>
 				<div class="form-control w=full px-36 mt-5">
 					<label class="label" for="requirements">
