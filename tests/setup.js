@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, vi } from 'vitest';
 
-vi.mock('$env/static/public', () => ({
+vi.mock('$app/env/public', () => ({
 	PUBLIC_BACKEND_BASE_URL: 'https://backend.test',
 	PUBLIC_AWS_REGION: 'us-east-1',
 	PUBLIC_AWS_BUCKET: 'bucket',

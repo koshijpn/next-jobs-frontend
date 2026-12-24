@@ -1,9 +1,9 @@
 <script>
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { goto } from '$app/navigation';
 	import { getUserId, getTokenFromLocalStorage } from '../../../utils/auth';
 
-	let isLoading = false;
+	let isLoading = $state(false);
 
 	function afterUpdateJobs() {
 		goto('/');
@@ -48,7 +48,7 @@
 	<div class="p40">
 		<h1 class="text-center text-3xl font-thin display-flex align-middle">POST JOBS</h1>
 		<div>
-			<form on:submit={updateJobs}>
+			<form onsubmit={updateJobs}>
 				<div class="form-control w-full left px-36 mt-5">
 					<label class="label" for="job title">
 						<span class="label-text">Job Title</span>

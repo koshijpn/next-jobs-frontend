@@ -1,10 +1,10 @@
 <script>
-	export let data;
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	let { data } = $props();
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { goto } from '$app/navigation';
 	import { getUserId, getTokenFromLocalStorage } from '../../../../utils/auth';
 
-	let isLoading = false;
+	let isLoading = $state(false);
 
 	const userId = getUserId();
 
@@ -83,7 +83,7 @@
 {/if}
 {#if userId === data.job.user}
 	<div>
-		<form on:submit={updateJobs}>
+		<form onsubmit={updateJobs}>
 			<div class="form-control w-full left px-36 mt-5">
 				<label class="label" for="job title">
 					<span class="label-text">Job Title</span>
@@ -200,7 +200,7 @@
 				></div>
 			</div>
 		{:else}
-			<button class="btn text-3xl" on:click={deleteJob}>DELETE JOB</button>
+			<button class="btn text-3xl" onclick={deleteJob}>DELETE JOB</button>
 		{/if}
 	</div>
 {/if}

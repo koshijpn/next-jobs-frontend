@@ -2,7 +2,7 @@
 	import { Markdown } from 'svelte-exmarkdown';
 	import { safeUrlPlugin } from '../../../utils/markdown';
 	import humanize from 'humanize-plus';
-	export let data;
+	let { data } = $props();
 	import { getUserId, isLoggedInStore } from '../../../utils/auth';
 
 	const userId = getUserId();

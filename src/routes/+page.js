@@ -1,4 +1,4 @@
-import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 
 export async function load({ fetch }) {
 	const resp = await fetch(PUBLIC_BACKEND_BASE_URL + '/api/collections/jobs/records');

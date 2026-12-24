@@ -1,8 +1,8 @@
 <script>
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { goto } from '$app/navigation';
 	import { authenticateUser } from './../../../utils/auth.js';
-	let formErrors = {};
+	let formErrors = $state({});
 
 	function postSignUp() {
 		goto('/');
@@ -56,7 +56,7 @@
 			>
 		</div>
 		<div class="flex justify-center items-center mt-8">
-			<form on:submit={createUser} class="w-1/3">
+			<form onsubmit={createUser} class="w-1/3">
 				<div class="form-control w-full">
 					<label class="label" for="username">
 						<span class="label-text">Username</span>

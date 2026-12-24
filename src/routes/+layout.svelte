@@ -4,15 +4,14 @@
 	import { onMount } from 'svelte';
 	import { isLoggedInStore, logOut, showuser } from '../utils/auth';
 
-	let user = {};
+	let { children } = $props();
 
-	// トップレベルでリアクティブ宣言を行う
-	$: user;
+	let user = $state({});
 
 	// isLoggedInStoreが変更されたときにユーザー情報を更新
-	$: if ($isLoggedInStore) {
-		updateUserInfo();
-	}
+	$effect(() => {
+		if ($isLoggedInStore) updateUserInfo();
+	});
 
 	// ユーザー情報をロードする関数
 	async function updateUserInfo() {
@@ -33,11 +32,6 @@
 	onMount(() => {
 		updateUserInfo();
 	});
-
-	// isLoggedInStoreが変更されたときにユーザー情報を更新
-	$: {
-		updateUserInfo();
-	}
 </script>
 
 <header
@@ -102,7 +96,7 @@ background-color:#000;
           margin-top: auto;
           margin-bottom: auto;
           color:#fff"
-				on:click={logOut}>Logout</button
+				onclick={logOut}>Logout</button
 			>
 		{:else}
 			<a
@@ -149,4 +143,4 @@ background-color:#000;
 	{/if}
 </header>
 
-<slot />
+{@render children?.()}

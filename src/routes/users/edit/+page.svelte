@@ -1,5 +1,5 @@
 <script>
-	import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 	import { onMount } from 'svelte';
 	import {
 		getUserId,
@@ -9,17 +9,9 @@
 	} from '../../../utils/auth';
 	import { goto } from '$app/navigation';
 
-	let user = {};
-	let isLoading = false;
+	let user = $state({});
+	let isLoading = $state(false);
 	const userId = getUserId();
-
-	// トップレベルでリアクティブ宣言を行う
-	$: user;
-
-	// isLoggedInStoreが変更されたときにユーザー情報を更新
-	$: if ($isLoggedInStore) {
-		updateUserInfo();
-	}
 
 	// マウント時にユーザー情報をロード
 	onMount(async () => {
@@ -27,9 +19,9 @@
 	});
 
 	// isLoggedInStoreが変更されたときにユーザー情報を更新
-	$: if ($isLoggedInStore) {
-		updateUserInfo();
-	}
+	$effect(() => {
+		if ($isLoggedInStore) updateUserInfo();
+	});
 
 	// ユーザー情報を更新する関数
 	async function updateUserInfo() {
@@ -192,7 +184,7 @@
 	<div class="p40">
 		<h1 class="text-center text-3xl font-thin display-flex align-middle">EDIT USER</h1>
 
-		<form on:submit={updateUsername}>
+		<form onsubmit={updateUsername}>
 			<div class="form-control w-full left px-36 mt-5">
 				<label class="label" for="job title">
 					<span class="label-text">Username</span>
@@ -218,7 +210,7 @@
 			</div>
 		</form>
 
-		<!-- <form on:submit={updateUserEmail}>
+		<!-- <form onsubmit={updateUserEmail}>
 		  <div class="form-control w-full left px-36 mt-5">
 			<label class="label" for="job title">
 			  <span class="label-text">Email</span>
@@ -248,7 +240,7 @@
 				  <div class="loader ease-linear rounded-full border-2 border-t-2 border-gray-200 h-12 w-12"></div>
 			  </div>
 		  {:else}
-			  <button class="btn text-3xl" on:click={deleteUser}>DELETE User</button>
+			  <button class="btn text-3xl" onclick={deleteUser}>DELETE User</button>
 		  {/if}
 	  </div> -->
 	</div>

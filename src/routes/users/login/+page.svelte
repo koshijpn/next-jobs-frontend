@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { authenticateUser } from './../../../utils/auth.js';
 	import Alert from '../../../comoponents/alert.svelte';
-	let formErrors = {};
+	let formErrors = $state({});
 
 	async function signIn(evt) {
 		evt.preventDefault();
@@ -33,7 +33,7 @@
 			>
 		</div>
 		<div class="flex justify-center items-center mt-8">
-			<form on:submit={signIn} class="w-1/3">
+			<form onsubmit={signIn} class="w-1/3">
 				<div class="form-control w-full">
 					<label class="label" for="email">
 						<span class="label-text">Email</span>

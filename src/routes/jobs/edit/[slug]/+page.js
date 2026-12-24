@@ -1,4 +1,4 @@
-import { PUBLIC_BACKEND_BASE_URL } from '$env/static/public';
+import { PUBLIC_BACKEND_BASE_URL } from '$app/env/public';
 
 export async function load({ fetch, params }) {
 	const resp = await fetch(
