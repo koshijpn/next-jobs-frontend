@@ -1,6 +1,6 @@
 <script>
 	import humanize from 'humanize-plus';
-	export let data;
+	let { data } = $props();
 </script>
 
 <main>
